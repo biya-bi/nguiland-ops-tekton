@@ -57,7 +57,7 @@ rules:
     resources:
       - serviceaccounts
     resourceNames:
-      - tekton-pipeline
+      - tekton-pipeline-runner
     verbs:
       - impersonate
   - apiGroups:
