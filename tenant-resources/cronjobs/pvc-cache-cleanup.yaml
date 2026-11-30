@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: pvc-cache-cleanup
-  namespace: cicd
+  namespace: tekton-tenant-resources
 spec:
   # Runs every Sunday at 03:00 AM
   schedule: "0 3 * * 0"
