@@ -19,7 +19,7 @@ spec:
     kind: PipelineRun
     metadata:
       name: $(tt.params.pipeline-run-name)
-      namespace: cicd
+      namespace: $(tt.params.namespace)
     spec:
       pipelineRef:
         resolver: cluster
