@@ -31,7 +31,7 @@ spec:
             - name: name
               value: go-docker
             - name: namespace
-              value: cicd
+              value: tekton-catalog
         taskRunTemplate:
           podTemplate:
             securityContext:

@@ -35,7 +35,7 @@ spec:
           - name: name
             value: node-helm
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       workspaces:
       - name: node-source
         volumeClaimTemplate:

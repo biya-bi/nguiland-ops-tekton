@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
   name: go-docker
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: |
     This pipeline does the following:
@@ -77,7 +77,7 @@ spec:
           - name: name
             value: git-flux-validation
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.repo-url)
@@ -96,7 +96,7 @@ spec:
           - name: name
             value: flux-git-repo
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: repository
           value: $(params.flux-gitrepo-name)
@@ -116,7 +116,7 @@ spec:
           - name: name
             value: git-flux-parsing
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.repo-url)
@@ -160,7 +160,7 @@ spec:
           - name: name
             value: resolve-docker-image-tag
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: image-tag
           value: $(params.image-tag)
@@ -178,7 +178,7 @@ spec:
           - name: name
             value: resolve-string
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: default
           value: $(params.flux-gitrepo-name)
@@ -193,7 +193,7 @@ spec:
           - name: name
             value: normalize-absolute-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-host)
@@ -206,7 +206,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-repo)
@@ -221,7 +221,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.value)
@@ -236,7 +236,7 @@ spec:
           - name: name
             value: prepare-go-dockerfile
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: context-dir
           value: $(params.context-dir)

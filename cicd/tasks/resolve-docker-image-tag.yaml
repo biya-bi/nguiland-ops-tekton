@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   name: resolve-docker-image-tag
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: >-
     Resolves the image tag from an explicit value, VERSION in the build context,

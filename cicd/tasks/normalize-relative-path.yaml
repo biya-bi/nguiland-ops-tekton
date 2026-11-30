@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   name: normalize-relative-path
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: >-
     Normalizes a relative path by trimming leading and trailing whitespace

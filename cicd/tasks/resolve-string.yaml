@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   name: resolve-string
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: >-
     Resolves a string from an explicitly provided value or falls back

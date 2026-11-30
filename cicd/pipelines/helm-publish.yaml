@@ -3,7 +3,7 @@ apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
   name: helm-publish
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: |
     This pipeline does the following:
@@ -61,7 +61,7 @@ spec:
           - name: name
             value: git-flux-validation
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.chart-repo-url)
@@ -80,7 +80,7 @@ spec:
           - name: name
             value: flux-git-repo
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: repository
           value: $(params.flux-gitrepo-name)
@@ -100,7 +100,7 @@ spec:
           - name: name
             value: git-flux-parsing
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.chart-repo-url)
@@ -142,7 +142,7 @@ spec:
           - name: name
             value: resolve-string
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: default
           value: $(params.flux-gitrepo-name)
@@ -157,7 +157,7 @@ spec:
           - name: name
             value: normalize-absolute-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-host)
@@ -170,7 +170,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-repo)
@@ -185,7 +185,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.value)
@@ -203,7 +203,7 @@ spec:
           - name: name
             value: helm-chart-oci-publish
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: charts-dir
           value: $(params.charts-dir)/$(params.chart-context)

@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   name: normalize-absolute-path
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: >-
     Normalizes an absolute path by removing trailing forward slashes.

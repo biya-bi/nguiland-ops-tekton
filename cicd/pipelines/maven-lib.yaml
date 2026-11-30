@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
   name: maven-lib
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: |
     This pipeline does the following:
@@ -47,7 +47,7 @@ spec:
           - name: name
             value: git-flux-validation
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.url)
@@ -66,7 +66,7 @@ spec:
           - name: name
             value: flux-git-repo
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: repository
           value: $(params.flux-gitrepo-name)
@@ -86,7 +86,7 @@ spec:
           - name: name
             value: git-flux-parsing
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.url)
@@ -130,7 +130,7 @@ spec:
           - name: name
             value: mvn
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: maven-image
           value: $(params.maven-image)

@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
   name: maven-helm
-  namespace: cicd
+  namespace: tekton-catalog
 spec:
   description: |
     This pipeline does the following:
@@ -81,7 +81,7 @@ spec:
           - name: name
             value: normalize-absolute-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-host)
@@ -94,7 +94,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(params.registry-repo)
@@ -107,7 +107,7 @@ spec:
           - name: name
             value: git-flux-validation
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.maven-repo-url)
@@ -126,7 +126,7 @@ spec:
           - name: name
             value: flux-git-repo
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: repository
           value: $(params.maven-flux-gitrepo-name)
@@ -146,7 +146,7 @@ spec:
           - name: name
             value: git-flux-parsing
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: url
           value: $(params.maven-repo-url)
@@ -190,7 +190,7 @@ spec:
           - name: name
             value: maven-artifact-details
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: context-dir
           value: $(params.maven-context-dir)
@@ -208,7 +208,7 @@ spec:
           - name: name
             value: resolve-string
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: default
           value: $(tasks.get-maven-artifact-details.results.group-id)/$(tasks.get-maven-artifact-details.results.artifact-id)
@@ -225,7 +225,7 @@ spec:
           - name: name
             value: normalize-relative-path
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.path)
@@ -240,7 +240,7 @@ spec:
           - name: name
             value: mvn
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: maven-image
           value: $(params.maven-image)
@@ -317,7 +317,7 @@ spec:
           - name: name
             value: env-settings
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: environment
           value: $(params.environment)
@@ -332,7 +332,7 @@ spec:
           - name: name
             value: helm-chart-update
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: repository
           value: $(tasks.get-env-settings.results.image-pull-endpoint)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path)
@@ -360,7 +360,7 @@ spec:
           - name: name
             value: helm-chart-commit-message
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: previous-repository
           value: $(tasks.update-helm-chart.results.previous-repository)
@@ -385,7 +385,7 @@ spec:
           - name: name
             value: helm-chart-push-script
           - name: namespace
-            value: cicd
+            value: tekton-catalog
       params:
         - name: chart-dir
           value: $(params.charts-dir)
