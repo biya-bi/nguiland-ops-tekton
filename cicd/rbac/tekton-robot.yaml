@@ -4,6 +4,25 @@ metadata:
   name: tekton-robot
   namespace: cicd
 ---
+# The EventListeners reference namespaced TriggerBindings and TriggerTemplates
+# in cicd. They do not use external Triggers, ClusterTriggerBindings,
+# ClusterInterceptors, or interceptor Secrets.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tekton-robot
+  namespace: cicd
+rules:
+  - apiGroups:
+      - triggers.tekton.dev
+    resources:
+      - triggerbindings
+      - triggertemplates
+    verbs:
+      - get
+      - list
+      - watch
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -12,15 +31,51 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: tekton-robot
+    namespace: cicd
 roleRef:
   apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: tekton-triggers-eventlistener-roles
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
+  kind: Role
   name: tekton-robot
+---
+# A central EventListener creates PipelineRuns in the tenant namespace named
+# by the incoming event. RoleBindings to this ClusterRole must be provisioned
+# in each eligible tenant namespace (for example, through Capsule), with this
+# central ServiceAccount as the subject.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tekton-pipeline-run-creator
+rules:
+  - apiGroups:
+      - tekton.dev
+    resources:
+      - pipelineruns
+    verbs:
+      - create
+  - apiGroups:
+      - ""
+    resources:
+      - serviceaccounts
+    resourceNames:
+      - tekton-pipeline
+    verbs:
+      - impersonate
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - create
+      - patch
+---
+# This binding permits EventListeners to create runs in cicd. Capsule must
+# create equivalent bindings in tenant namespaces; keep the subject pointed at
+# the central EventListener ServiceAccount in cicd.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tekton-pipeline-run-creator
+  namespace: cicd
 subjects:
   - kind: ServiceAccount
     name: tekton-robot
@@ -28,4 +83,4 @@ subjects:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: tekton-triggers-eventlistener-clusterroles
+  name: tekton-pipeline-run-creator

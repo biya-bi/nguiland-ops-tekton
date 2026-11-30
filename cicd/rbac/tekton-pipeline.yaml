@@ -4,64 +4,92 @@ metadata:
   name: tekton-pipeline
   namespace: cicd
 ---
+# This ClusterRole is deliberately bound with RoleBindings, not a
+# ClusterRoleBinding, so a pipeline's Kubernetes access is limited to the
+# namespace where its PipelineRun is created.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: tekton-pipeline
 rules:
+  # The in-repository tasks read the Flux source and environment ConfigMaps.
   - apiGroups:
-      - "source.toolkit.fluxcd.io"
+      - source.toolkit.fluxcd.io
     resources:
       - gitrepositories
     verbs:
       - get
   - apiGroups:
-      - "apps"
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - get
+      - list
+      - create
+      - update
+      - patch
+      - delete
+
+  # Helm deployment tasks manage chart resources in the PipelineRun namespace.
+  # Deployments also need list/watch for wait-for-deployment-ready.
+  - apiGroups:
+      - apps
     resources:
       - deployments
     verbs:
-      - create
       - get
+      - list
+      - watch
+      - create
+      - update
       - patch
-      - list
-  - apiGroups:
-      - "apps"
-    resources:
-      - replicasets
-    verbs:
-      - list
+      - delete
   - apiGroups:
       - ""
     resources:
       - services
       - secrets
       - serviceaccounts
-      - configmaps
     verbs:
       - get
+      - list
       - create
       - update
       - patch
-      - list
-      - delete
-  - apiGroups:
-      - "tekton.dev"
-    resources:
-      - pipelineruns
-    verbs:
-      - get
-      - list
       - delete
 ---
+# The RoleBinding in cicd covers runs created there. Capsule must provision an
+# equivalent RoleBinding in each tenant namespace, with that namespace's local
+# tekton-pipeline ServiceAccount as the subject.
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
   name: tekton-pipeline
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: tekton-pipeline
+  namespace: cicd
 subjects:
   - kind: ServiceAccount
     name: tekton-pipeline
     namespace: cicd
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tekton-pipeline
+---
+# wait-for-deployment-ready can inspect the shared Artifactory Deployment in
+# the namespace named by ENVIRONMENT. Bind this read-only role with a
+# RoleBinding in each such environment namespace; do not use a
+# ClusterRoleBinding for tenant ServiceAccounts.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tekton-pipeline-deployment-reader
+rules:
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+    verbs:
+      - get
+      - list
+      - watch
