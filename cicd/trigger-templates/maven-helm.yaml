@@ -28,7 +28,14 @@ spec:
       namespace: cicd
     spec:
       pipelineRef:
-        name: maven-helm
+        resolver: cluster
+        params:
+          - name: kind
+            value: pipeline
+          - name: name
+            value: maven-helm
+          - name: namespace
+            value: cicd
       taskRunTemplate:
         podTemplate:
           securityContext:

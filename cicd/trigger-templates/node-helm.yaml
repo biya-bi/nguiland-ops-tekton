@@ -28,12 +28,14 @@ spec:
       namespace: cicd
     spec:
       pipelineRef:
-        name: node-helm
-        taskRunTemplate:
-          podTemplate:
-            securityContext:
-              fsGroup: 65532
-          serviceAccountName: tekton-pipeline
+        resolver: cluster
+        params:
+          - name: kind
+            value: pipeline
+          - name: name
+            value: node-helm
+          - name: namespace
+            value: cicd
       workspaces:
       - name: node-source
         volumeClaimTemplate:

@@ -47,25 +47,53 @@ spec:
   tasks:
     - name: normalize-registry-host
       taskRef:
-        name: normalize-absolute-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-absolute-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-host)
     - name: normalize-registry-repo
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-repo)
     - name: normalize-registry-subpath
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-subpath)
     - name: validate-flux
       taskRef:
-        name: git-flux-validation
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-validation
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.repo-url)
@@ -77,7 +105,14 @@ spec:
       runAfter:
         - validate-flux
       taskRef:
-        name: flux-git-repo
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: flux-git-repo
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(params.repository)
@@ -90,7 +125,14 @@ spec:
       runAfter:
         - get-helm-gitrepo
       taskRef:
-        name: git-flux-parsing
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-parsing
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.repo-url)
@@ -127,7 +169,14 @@ spec:
       runAfter:
         - fetch-helm-source
       taskRef:
-        name: wait-for-deployment-ready
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: wait-for-deployment-ready
+          - name: namespace
+            value: cicd
       params:
         - name: namespace
           value: ${ENVIRONMENT}
@@ -142,7 +191,14 @@ spec:
         - normalize-registry-repo
         - normalize-registry-subpath
       taskRef:
-        name: helm-chart-oci-publish
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-oci-publish
+          - name: namespace
+            value: cicd
       params:
         - name: charts-dir
           value: $(params.charts-dir)

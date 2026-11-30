@@ -70,7 +70,14 @@ spec:
   tasks:
     - name: validate-flux
       taskRef:
-        name: git-flux-validation
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-validation
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.repo-url)
@@ -82,7 +89,14 @@ spec:
       runAfter:
         - validate-flux
       taskRef:
-        name: flux-git-repo
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: flux-git-repo
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(params.flux-gitrepo-name)
@@ -95,7 +109,14 @@ spec:
       runAfter:
         - get-flux-gitrepo
       taskRef:
-        name: git-flux-parsing
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-parsing
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.repo-url)
@@ -132,7 +153,14 @@ spec:
       runAfter:
         - fetch-source
       taskRef:
-        name: resolve-docker-image-tag
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: resolve-docker-image-tag
+          - name: namespace
+            value: cicd
       params:
         - name: image-tag
           value: $(params.image-tag)
@@ -143,7 +171,14 @@ spec:
           workspace: source
     - name: resolve-registry-subpath
       taskRef:
-        name: resolve-string
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: resolve-string
+          - name: namespace
+            value: cicd
       params:
         - name: default
           value: $(params.flux-gitrepo-name)
@@ -151,13 +186,27 @@ spec:
           value: $(params.registry-subpath)
     - name: normalize-registry-host
       taskRef:
-        name: normalize-absolute-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-absolute-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-host)
     - name: normalize-registry-repo
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-repo)
@@ -165,7 +214,14 @@ spec:
       runAfter:
         - resolve-registry-subpath
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.value)
@@ -173,7 +229,14 @@ spec:
       runAfter:
         - fetch-source
       taskRef:
-        name: prepare-go-dockerfile
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: prepare-go-dockerfile
+          - name: namespace
+            value: cicd
       params:
         - name: context-dir
           value: $(params.context-dir)

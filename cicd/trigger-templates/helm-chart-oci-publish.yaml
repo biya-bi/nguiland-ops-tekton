@@ -26,7 +26,14 @@ spec:
         namespace: cicd
       spec:
         pipelineRef:
-          name: helm-chart-oci-publish
+          resolver: cluster
+          params:
+            - name: kind
+              value: pipeline
+            - name: name
+              value: helm-chart-oci-publish
+            - name: namespace
+              value: cicd
         taskRunTemplate:
           podTemplate:
             securityContext:

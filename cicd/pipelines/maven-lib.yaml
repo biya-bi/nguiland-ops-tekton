@@ -40,7 +40,14 @@ spec:
   tasks:
     - name: validate
       taskRef:
-        name: git-flux-validation
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-validation
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.url)
@@ -52,7 +59,14 @@ spec:
       runAfter:
         - validate
       taskRef:
-        name: flux-git-repo
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: flux-git-repo
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(params.flux-gitrepo-name)
@@ -65,7 +79,14 @@ spec:
       runAfter:
         - get-flux-gitrepo
       taskRef:
-        name: git-flux-parsing
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-parsing
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.url)
@@ -102,8 +123,14 @@ spec:
       runAfter:
         - fetch-source
       taskRef:
-        kind: Task
-        name: mvn
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: mvn
+          - name: namespace
+            value: cicd
       params:
         - name: maven-image
           value: $(params.maven-image)

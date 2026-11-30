@@ -24,7 +24,14 @@ spec:
         namespace: cicd
       spec:
         pipelineRef:
-          name: helm-publish
+          resolver: cluster
+          params:
+            - name: kind
+              value: pipeline
+            - name: name
+              value: helm-publish
+            - name: namespace
+              value: cicd
         taskRunTemplate:
           podTemplate:
             securityContext:

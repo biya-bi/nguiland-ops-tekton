@@ -22,7 +22,14 @@ spec:
       namespace: cicd
     spec:
       pipelineRef:
-        name: maven-lib
+        resolver: cluster
+        params:
+          - name: kind
+            value: pipeline
+          - name: name
+            value: maven-lib
+          - name: namespace
+            value: cicd
       taskRunTemplate:
         podTemplate:
           securityContext:

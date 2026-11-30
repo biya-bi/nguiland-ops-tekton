@@ -24,7 +24,14 @@ spec:
         namespace: cicd
       spec:
         pipelineRef:
-          name: go-docker
+          resolver: cluster
+          params:
+            - name: kind
+              value: pipeline
+            - name: name
+              value: go-docker
+            - name: namespace
+              value: cicd
         taskRunTemplate:
           podTemplate:
             securityContext:

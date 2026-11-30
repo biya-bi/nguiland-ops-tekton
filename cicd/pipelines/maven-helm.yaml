@@ -74,19 +74,40 @@ spec:
   tasks:
     - name: normalize-registry-host
       taskRef:
-        name: normalize-absolute-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-absolute-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-host)
     - name: normalize-registry-repo
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-repo)
     - name: validate-maven-flux
       taskRef:
-        name: git-flux-validation
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-validation
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.maven-repo-url)
@@ -98,7 +119,14 @@ spec:
       runAfter:
         - validate-maven-flux
       taskRef:
-        name: flux-git-repo
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: flux-git-repo
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(params.maven-flux-gitrepo-name)
@@ -111,7 +139,14 @@ spec:
       runAfter:
         - get-maven-flux-gitrepo
       taskRef:
-        name: git-flux-parsing
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-parsing
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.maven-repo-url)
@@ -148,7 +183,14 @@ spec:
       runAfter:
         - fetch-maven-source
       taskRef:
-        name: maven-artifact-details
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: maven-artifact-details
+          - name: namespace
+            value: cicd
       params:
         - name: context-dir
           value: $(params.maven-context-dir)
@@ -159,7 +201,14 @@ spec:
       runAfter:
         - get-maven-artifact-details
       taskRef:
-        name: resolve-string
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: resolve-string
+          - name: namespace
+            value: cicd
       params:
         - name: default
           value: $(tasks.get-maven-artifact-details.results.group-id)/$(tasks.get-maven-artifact-details.results.artifact-id)
@@ -169,7 +218,14 @@ spec:
       runAfter:
         - resolve-registry-subpath
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.path)
@@ -177,8 +233,14 @@ spec:
       runAfter:
         - fetch-maven-source
       taskRef:
-        kind: Task
-        name: mvn
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: mvn
+          - name: namespace
+            value: cicd
       params:
         - name: maven-image
           value: $(params.maven-image)
@@ -248,7 +310,14 @@ spec:
       runAfter:
         - fetch-helm-source
       taskRef:
-        name: env-settings
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: env-settings
+          - name: namespace
+            value: cicd
       params:
         - name: environment
           value: $(params.environment)
@@ -256,7 +325,14 @@ spec:
       runAfter:
         - get-env-settings
       taskRef:
-        name: helm-chart-update
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-update
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(tasks.get-env-settings.results.image-pull-endpoint)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path)
@@ -277,7 +353,14 @@ spec:
       runAfter:
         - update-helm-chart
       taskRef:
-        name: helm-chart-commit-message
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-commit-message
+          - name: namespace
+            value: cicd
       params:
         - name: previous-repository
           value: $(tasks.update-helm-chart.results.previous-repository)
@@ -295,7 +378,14 @@ spec:
       runAfter:
         - get-helm-chart-commit-message
       taskRef:
-        name: helm-chart-push-script
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-push-script
+          - name: namespace
+            value: cicd
       params:
         - name: chart-dir
           value: $(params.charts-dir)

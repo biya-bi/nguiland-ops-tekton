@@ -79,7 +79,14 @@ spec:
   tasks:
     - name: validate-node-flux
       taskRef:
-        name: git-flux-validation
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-validation
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.node-repo-url)
@@ -91,7 +98,14 @@ spec:
       runAfter:
         - validate-node-flux
       taskRef:
-        name: flux-git-repo
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: flux-git-repo
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(params.node-flux-gitrepo-name)
@@ -104,7 +118,14 @@ spec:
       runAfter:
         - get-node-flux-gitrepo
       taskRef:
-        name: git-flux-parsing
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-flux-parsing
+          - name: namespace
+            value: cicd
       params:
         - name: url
           value: $(params.node-repo-url)
@@ -141,7 +162,14 @@ spec:
       runAfter:
         - fetch-node-source
       taskRef:
-        name: node-package-details
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: node-package-details
+          - name: namespace
+            value: cicd
       params:
         - name: context-dir
           value: $(params.node-context-dir)
@@ -152,7 +180,14 @@ spec:
       runAfter:
         - get-node-package-details
       taskRef:
-        name: env-settings
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: env-settings
+          - name: namespace
+            value: cicd
       params:
         - name: environment
           value: $(params.environment)
@@ -160,7 +195,14 @@ spec:
       runAfter:
         - get-env-settings
       taskRef:
-        name: normalize-absolute-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-absolute-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-host)
@@ -168,7 +210,14 @@ spec:
       runAfter:
         - get-env-settings
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(params.registry-repo)
@@ -176,7 +225,14 @@ spec:
       runAfter:
         - get-node-package-details
       taskRef:
-        name: resolve-string
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: resolve-string
+          - name: namespace
+            value: cicd
       params:
         - name: default
           value: $(params.group-id)/$(tasks.get-node-package-details.results.package)
@@ -186,7 +242,14 @@ spec:
       runAfter:
         - resolve-registry-subpath
       taskRef:
-        name: normalize-relative-path
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: normalize-relative-path
+          - name: namespace
+            value: cicd
       params:
         - name: path
           value: $(tasks.resolve-registry-subpath.results.value)
@@ -194,7 +257,14 @@ spec:
       runAfter:
         - get-env-settings
       taskRef:
-        name: node-build
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: node-build
+          - name: namespace
+            value: cicd
       params:
         - name: group-id
           value: $(params.group-id)
@@ -215,7 +285,14 @@ spec:
       runAfter:
         - build-node-source
       taskRef:
-        name: config-map
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: config-map
+          - name: namespace
+            value: cicd
       params:
         - name: config-map-name
           value: nginx-spa
@@ -226,7 +303,14 @@ spec:
       runAfter:
         - get-nginx-config
       taskRef:
-        name: nginx-dockerfile
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: nginx-dockerfile
+          - name: namespace
+            value: cicd
       params:
         - name: context-dir
           value: $(tasks.build-node-source.results.package-dir)
@@ -266,7 +350,14 @@ spec:
       runAfter:
         - build-and-push-image
       taskRef:
-        name: delete-except
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: delete-except
+          - name: namespace
+            value: cicd
       params:
         - name: regex
           value: node_modules
@@ -303,7 +394,14 @@ spec:
         - normalize-registry-repo
         - normalize-registry-subpath
       taskRef:
-        name: helm-chart-update
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-update
+          - name: namespace
+            value: cicd
       params:
         - name: repository
           value: $(tasks.get-env-settings.results.image-pull-endpoint)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path)
@@ -324,7 +422,14 @@ spec:
       runAfter:
         - update-helm-chart
       taskRef:
-        name: helm-chart-commit-message
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-commit-message
+          - name: namespace
+            value: cicd
       params:
         - name: previous-repository
           value: $(tasks.update-helm-chart.results.previous-repository)
@@ -342,7 +447,14 @@ spec:
       runAfter:
         - get-helm-chart-commit-message
       taskRef:
-        name: helm-chart-push-script
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: helm-chart-push-script
+          - name: namespace
+            value: cicd
       params:
         - name: chart-dir
           value: $(params.charts-dir)

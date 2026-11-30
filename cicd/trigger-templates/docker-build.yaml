@@ -22,7 +22,14 @@ spec:
       namespace: cicd
     spec:
       pipelineRef:
-        name: docker-build
+        resolver: cluster
+        params:
+          - name: kind
+            value: pipeline
+          - name: name
+            value: docker-build
+          - name: namespace
+            value: cicd
       taskRunTemplate:
         podTemplate:
           securityContext:
