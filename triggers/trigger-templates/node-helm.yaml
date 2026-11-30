@@ -48,9 +48,6 @@ spec:
             resources:
               requests:
                 storage: 100Mi
-      - name: node-settings
-        secret:
-          secretName: node-settings
       - name: node-local-repo
         persistentVolumeClaim:
           claimName: node-local-repo
