@@ -1,0 +1,18 @@
+# Tekton resources
+
+This repository contains the Tekton Pipelines and Triggers resources used to
+run build and deployment pipelines in tenant namespaces.
+
+## Repository layout
+
+- `catalog/` contains the Pipelines and Tasks shared through Tekton's Cluster
+  Resolver in the `tekton-catalog` namespace.
+- `triggers/` contains the central EventListeners, TriggerBindings,
+  TriggerTemplates, and their RBAC in the `tekton-triggers` namespace. The
+  TriggerTemplates create PipelineRuns in the namespace supplied by each
+  triggering event.
+- `tenant-resources/` contains the source resources that Capsule should copy
+  from `tekton-tenant-resources` into eligible tenant namespaces. See its
+  [README](tenant-resources/README.md) for the required resources and Secrets.
+- `install/` contains the Tekton Pipelines, Triggers, Dashboard, and Interceptor
+  installation manifests.
