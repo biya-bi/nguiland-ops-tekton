@@ -4,7 +4,7 @@ metadata:
   name: maven-helm
   namespace: cicd
 spec:
-  serviceAccountName: tekton-robot
+  serviceAccountName: tekton-event-listener
   triggers:
     - name: maven-helm
       bindings:

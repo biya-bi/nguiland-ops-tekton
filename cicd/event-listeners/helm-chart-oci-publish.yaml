@@ -4,7 +4,7 @@ metadata:
   name: helm-chart-oci-publish
   namespace: cicd
 spec:
-  serviceAccountName: tekton-robot
+  serviceAccountName: tekton-event-listener
   triggers:
     - name: helm-chart-oci-publish
       bindings:

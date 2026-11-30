@@ -4,7 +4,7 @@ metadata:
   name: helm-publish
   namespace: cicd
 spec:
-  serviceAccountName: tekton-robot
+  serviceAccountName: tekton-event-listener
   triggers:
     - name: helm-publish
       bindings:

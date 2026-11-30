@@ -4,7 +4,7 @@ metadata:
   name: go-docker
   namespace: cicd
 spec:
-  serviceAccountName: tekton-robot
+  serviceAccountName: tekton-event-listener
   triggers:
     - name: go-docker
       bindings:

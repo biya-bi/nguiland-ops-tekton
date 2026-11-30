@@ -4,7 +4,7 @@ metadata:
   name: docker-build
   namespace: cicd
 spec:
-  serviceAccountName: tekton-robot
+  serviceAccountName: tekton-event-listener
   triggers:
     - name: docker-build
       bindings:
