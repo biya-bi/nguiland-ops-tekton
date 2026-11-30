@@ -7,16 +7,20 @@ RoleBindings, PVCs, and the cache-cleanup CronJob to eligible tenant
 namespaces. The referenced ClusterRoles are cluster-scoped and remain defined
 under `triggers/rbac`.
 
-PipelineRun templates also mount these Secrets in the PipelineRun namespace;
-they must be provisioned there by the components that manage the credentials:
+TriggerTemplates bind these Secrets in the PipelineRun namespace. This
+repository does not create them, so the active pipeline inputs must exist in
+the target namespace under the names their TriggerTemplates reference:
 
 - `docker-config` for container and chart registry authentication
 - `ssh-credentials` for Git access
 - `maven-settings` for Maven builds
-- `node-settings` for Node builds
+
+The credential provisioning configuration must produce these names, or the
+TriggerTemplates must be updated to match the names it produces.
 
 The `tekton-pipeline-runner-deployment-reader` ClusterRole is used through a
-RoleBinding in the namespace named by `ENVIRONMENT`. That binding must be
-created in each environment namespace that a pipeline checks; it is separate
-from the tenant-local binding above when `ENVIRONMENT` differs from the
-PipelineRun namespace.
+RoleBinding by the `helm-chart-oci-publish` Pipeline to check a deployment in
+the namespace named by `ENVIRONMENT`. If that differs from the PipelineRun
+namespace, create the RoleBinding in the environment namespace and make the
+tenant's `tekton-pipeline-runner` ServiceAccount its subject. This is separate
+from the tenant-local RoleBinding above.
