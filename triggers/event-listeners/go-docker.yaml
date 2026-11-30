@@ -1,13 +1,13 @@
 apiVersion: triggers.tekton.dev/v1beta1
 kind: EventListener
 metadata:
-  name: docker-build
-  namespace: cicd
+  name: go-docker
+  namespace: tekton-triggers
 spec:
   serviceAccountName: tekton-event-listener
   triggers:
-    - name: docker-build
+    - name: go-docker
       bindings:
-        - ref: docker-build
+        - ref: go-docker
       template:
-        ref: docker-build
+        ref: go-docker

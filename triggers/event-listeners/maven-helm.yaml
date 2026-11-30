@@ -1,13 +1,13 @@
 apiVersion: triggers.tekton.dev/v1beta1
 kind: EventListener
 metadata:
-  name: node-helm
-  namespace: cicd
+  name: maven-helm
+  namespace: tekton-triggers
 spec:
   serviceAccountName: tekton-event-listener
   triggers:
-    - name: node-helm
+    - name: maven-helm
       bindings:
-        - ref: node-helm
+        - ref: maven-helm
       template:
-        ref: node-helm
+        ref: maven-helm

@@ -1,8 +1,8 @@
 apiVersion: triggers.tekton.dev/v1beta1
 kind: TriggerTemplate
 metadata:
-  name: node-helm
-  namespace: cicd
+  name: maven-helm
+  namespace: tekton-triggers
 spec:
   params:
     - name: pipeline-run-name
@@ -12,19 +12,19 @@ spec:
       default: ""
     - name: repo-revision
       default: ""
-    - name: node-context-dir
+    - name: maven-context-dir
       default: "."
-    - name: node-build-output-dir
-      default: "dist"
     - name: helm-chart-repo-url
     - name: helm-chart-repo-revision
     - name: helm-chart-release-namespace
     - name: charts-dir
+    - name: chart-context
+    - name: environment
   resourcetemplates:
   - apiVersion: tekton.dev/v1
     kind: PipelineRun
     metadata:
-      generateName: node-helm-run-
+      name: $(tt.params.pipeline-run-name)
       namespace: $(tt.params.namespace)
     spec:
       pipelineRef:
@@ -33,11 +33,16 @@ spec:
           - name: kind
             value: pipeline
           - name: name
-            value: node-helm
+            value: maven-helm
           - name: namespace
             value: tekton-catalog
+      taskRunTemplate:
+        podTemplate:
+          securityContext:
+            fsGroup: 65532
+        serviceAccountName: tekton-pipeline-runner
       workspaces:
-      - name: node-source
+      - name: maven-source
         volumeClaimTemplate:
           metadata:
             labels:
@@ -48,13 +53,13 @@ spec:
             resources:
               requests:
                 storage: 100Mi
-      - name: node-settings
+      - name: maven-settings
         secret:
-          secretName: node-settings
-      - name: node-local-repo
+          secretName: maven-settings
+      - name: maven-local-repo
         persistentVolumeClaim:
-          claimName: node-local-repo
-      - name: node-flux-manifests
+          claimName: maven-local-repo
+      - name: maven-flux-manifests
         volumeClaimTemplate:
           metadata:
             labels:
@@ -82,30 +87,17 @@ spec:
       - name: ssh-directory
         secret:
           secretName: ssh-credentials
-      - name: nginx-config
-        volumeClaimTemplate:
-          metadata:
-            labels:
-              tekton.dev/pvc-protection-finalizer: remove
-          spec:
-            accessModes:
-            - ReadWriteOnce
-            resources:
-              requests:
-                storage: 10Mi
       params:
-      - name: node-flux-gitrepo-namespace
+      - name: maven-flux-gitrepo-namespace
         value: $(tt.params.namespace)
-      - name: node-flux-gitrepo-name
+      - name: maven-flux-gitrepo-name
         value: $(tt.params.repository)
-      - name: node-repo-url
+      - name: maven-repo-url
         value: $(tt.params.repo-url)
-      - name: node-repo-revision
+      - name: maven-repo-revision
         value: $(tt.params.repo-revision)
-      - name: node-context-dir
-        value: $(tt.params.node-context-dir)
-      - name: node-build-output-dir
-        value: $(tt.params.node-build-output-dir)
+      - name: maven-context-dir
+        value: $(tt.params.maven-context-dir)
       - name: helm-chart-repo-url
         value: $(tt.params.helm-chart-repo-url)
       - name: helm-chart-repo-revision
@@ -114,5 +106,7 @@ spec:
         value: $(tt.params.helm-chart-release-namespace)
       - name: charts-dir
         value: $(tt.params.charts-dir)
-      - name: group-id
-        value: $(tt.params.namespace)
+      - name: chart-context
+        value: $(tt.params.chart-context)
+      - name: environment
+        value: $(tt.params.environment)

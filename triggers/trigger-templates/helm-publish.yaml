@@ -2,7 +2,7 @@ apiVersion: triggers.tekton.dev/v1beta1
 kind: TriggerTemplate
 metadata:
   name: helm-publish
-  namespace: cicd
+  namespace: tekton-triggers
 spec:
   params:
     - name: pipeline-run-name

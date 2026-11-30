@@ -1,9 +1,8 @@
-
 apiVersion: triggers.tekton.dev/v1beta1
 kind: TriggerBinding
 metadata:
-  name: go-docker
-  namespace: cicd
+  name: helm-chart-oci-publish
+  namespace: tekton-triggers
 spec:
   params:
     - name: pipeline-run-name
@@ -16,7 +15,9 @@ spec:
       value: $(body.metadata.repoUrl)
     - name: repo-revision
       value: $(body.metadata.revision)
-    - name: context-dir
-      value: $(body.metadata.contextDir)
-    - name: registry-subpath
-      value: $(body.metadata.registrySubPath)
+    - name: charts-dir
+      value: $(body.metadata.chartsDir)
+    - name: excluded-charts
+      value: $(body.metadata.excludedCharts)
+    - name: registry
+      value: $(body.metadata.registry)

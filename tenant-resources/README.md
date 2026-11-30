@@ -5,7 +5,7 @@ These manifests define namespaced resources that must be copied from
 PipelineRuns will run. Configure Capsule to replicate the ServiceAccount,
 RoleBindings, PVCs, and the cache-cleanup CronJob to eligible tenant
 namespaces. The referenced ClusterRoles are cluster-scoped and remain defined
-under `cicd/rbac`.
+under `triggers/rbac`.
 
 PipelineRun templates also mount these Secrets in the PipelineRun namespace;
 they must be provisioned there by the components that manage the credentials:

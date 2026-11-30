@@ -1,9 +1,10 @@
+
 apiVersion: triggers.tekton.dev/v1beta1
 kind: TriggerBinding
 metadata:
-  name: docker-build
-  namespace: cicd
-spec: 
+  name: go-docker
+  namespace: tekton-triggers
+spec:
   params:
     - name: pipeline-run-name
       value: $(header.X-Tekton-PipelineRun-Name)
@@ -17,3 +18,5 @@ spec:
       value: $(body.metadata.revision)
     - name: context-dir
       value: $(body.metadata.contextDir)
+    - name: registry-subpath
+      value: $(body.metadata.registrySubPath)

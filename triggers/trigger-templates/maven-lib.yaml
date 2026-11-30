@@ -1,8 +1,8 @@
 apiVersion: triggers.tekton.dev/v1beta1
 kind: TriggerTemplate
 metadata:
-  name: maven-helm
-  namespace: cicd
+  name: maven-lib
+  namespace: tekton-triggers
 spec:
   params:
     - name: pipeline-run-name
@@ -12,14 +12,8 @@ spec:
       default: ""
     - name: repo-revision
       default: ""
-    - name: maven-context-dir
-      default: "."
-    - name: helm-chart-repo-url
-    - name: helm-chart-repo-revision
-    - name: helm-chart-release-namespace
-    - name: charts-dir
-    - name: chart-context
-    - name: environment
+    - name: context-dir
+      default: "."  
   resourcetemplates:
   - apiVersion: tekton.dev/v1
     kind: PipelineRun
@@ -33,7 +27,7 @@ spec:
           - name: kind
             value: pipeline
           - name: name
-            value: maven-helm
+            value: maven-lib
           - name: namespace
             value: tekton-catalog
       taskRunTemplate:
@@ -42,7 +36,7 @@ spec:
             fsGroup: 65532
         serviceAccountName: tekton-pipeline-runner
       workspaces:
-      - name: maven-source
+      - name: source
         volumeClaimTemplate:
           metadata:
             labels:
@@ -59,7 +53,10 @@ spec:
       - name: maven-local-repo
         persistentVolumeClaim:
           claimName: maven-local-repo
-      - name: maven-flux-manifests
+      - name: ssh-directory
+        secret:
+          secretName: ssh-credentials
+      - name: flux-manifest-dir
         volumeClaimTemplate:
           metadata:
             labels:
@@ -70,43 +67,14 @@ spec:
             resources:
               requests:
                 storage: 10Mi
-      - name: docker-config
-        secret:
-          secretName: docker-config
-      - name: helm-source
-        volumeClaimTemplate:
-          metadata:
-            labels:
-              tekton.dev/pvc-protection-finalizer: remove
-          spec:
-            accessModes:
-            - ReadWriteOnce
-            resources:
-              requests:
-                storage: 100Mi
-      - name: ssh-directory
-        secret:
-          secretName: ssh-credentials
       params:
-      - name: maven-flux-gitrepo-namespace
+      - name: flux-gitrepo-namespace
         value: $(tt.params.namespace)
-      - name: maven-flux-gitrepo-name
+      - name: flux-gitrepo-name
         value: $(tt.params.repository)
-      - name: maven-repo-url
+      - name: url
         value: $(tt.params.repo-url)
-      - name: maven-repo-revision
+      - name: revision
         value: $(tt.params.repo-revision)
-      - name: maven-context-dir
-        value: $(tt.params.maven-context-dir)
-      - name: helm-chart-repo-url
-        value: $(tt.params.helm-chart-repo-url)
-      - name: helm-chart-repo-revision
-        value: $(tt.params.helm-chart-repo-revision)
-      - name: helm-chart-release-namespace
-        value: $(tt.params.helm-chart-release-namespace)
-      - name: charts-dir
-        value: $(tt.params.charts-dir)
-      - name: chart-context
-        value: $(tt.params.chart-context)
-      - name: environment
-        value: $(tt.params.environment)
+      - name: context-dir
+        value: $(tt.params.context-dir)

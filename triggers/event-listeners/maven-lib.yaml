@@ -1,13 +1,13 @@
 apiVersion: triggers.tekton.dev/v1beta1
 kind: EventListener
 metadata:
-  name: helm-publish
-  namespace: cicd
+  name: maven-lib
+  namespace: tekton-triggers
 spec:
   serviceAccountName: tekton-event-listener
   triggers:
-    - name: helm-publish
+    - name: maven-lib
       bindings:
-        - ref: helm-publish
+        - ref: maven-lib
       template:
-        ref: helm-publish
+        ref: maven-lib
