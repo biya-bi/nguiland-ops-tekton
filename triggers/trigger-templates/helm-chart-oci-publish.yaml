@@ -23,7 +23,7 @@ spec:
     - name: registry-insecure
       default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
     - name: excluded-charts
-      default: "chart-repository"
+      default: ""
   resourcetemplates:
     - apiVersion: tekton.dev/v1
       kind: PipelineRun
