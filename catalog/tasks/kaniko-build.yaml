@@ -36,10 +36,30 @@ spec:
     - name: IMAGE_URL
       description: URL of the image just built.
   steps:
+    - name: prepare-docker-config
+      image: docker.io/library/bash:5.1.4@sha256:c523c636b722339f41b6a431b44588ab2f762c5de5ec3bd7964420ff982fb1d9
+      script: |
+        set -euo pipefail
+
+        mkdir -p /tekton/home/.docker
+
+        if [ -d "$(workspaces.dockerconfig.path)" ]; then
+          cp -RL "$(workspaces.dockerconfig.path)/." /tekton/home/.docker/
+        fi
+
+        if [ -f /tekton/home/.docker/.dockerconfigjson ] && [ ! -f /tekton/home/.docker/config.json ]; then
+          mv /tekton/home/.docker/.dockerconfigjson /tekton/home/.docker/config.json
+        fi
+
+        chmod 700 /tekton/home/.docker
     - name: build-and-push
       image: gcr.io/kaniko-project/executor:v1.5.1-debug@sha256:e00dfdd4a44097867c8ef671e5a7f3e31d94bd09406dbdfba8a13a63fc6b8060
       workingDir: $(workspaces.source.path)
       env:
+        - name: HOME
+          value: /tekton/home
+        - name: DOCKER_CONFIG
+          value: /tekton/home/.docker
         - name: IMAGE
           value: $(params.IMAGE)
         - name: DOCKERFILE
