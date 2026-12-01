@@ -81,3 +81,7 @@ spec:
             value: $(tt.params.repo-revision)
           - name: context-dir
             value: $(tt.params.context-dir)
+          - name: registry-host
+            value: ${INTERNAL_IMAGE_REGISTRY_HOST}
+          - name: registry-repo
+            value: $(tt.params.namespace)

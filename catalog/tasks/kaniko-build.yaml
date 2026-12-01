@@ -1,0 +1,74 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: kaniko-build
+  namespace: tekton-catalog
+  labels:
+    app.kubernetes.io/version: "0.1.0"
+  annotations:
+    tekton.dev/pipelines.minVersion: "0.17.0"
+    tekton.dev/categories: Image Build
+    tekton.dev/tags: image-build
+    tekton.dev/displayName: "Build and push an image with Kaniko"
+spec:
+  description: Build and push an image with Kaniko using the configured registry transport.
+  params:
+    - name: IMAGE
+      description: Image reference to build and push.
+    - name: DOCKERFILE
+      default: ./Dockerfile
+      description: Path to the Dockerfile relative to the source workspace.
+    - name: CONTEXT
+      default: ./
+      description: Build context relative to the source workspace.
+    - name: INSECURE
+      type: string
+      default: "false"
+      description: Allow HTTP and skip registry TLS certificate verification.
+  workspaces:
+    - name: source
+    - name: dockerconfig
+      optional: true
+      mountPath: /kaniko/.docker
+  results:
+    - name: IMAGE_DIGEST
+      description: Digest of the image just built.
+    - name: IMAGE_URL
+      description: URL of the image just built.
+  steps:
+    - name: build-and-push
+      image: gcr.io/kaniko-project/executor:v1.5.1@sha256:c6166717f7fe0b7da44908c986137ecfeab21f31ec3992f6e128fff8a94be8a5
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: IMAGE
+          value: $(params.IMAGE)
+        - name: DOCKERFILE
+          value: $(params.DOCKERFILE)
+        - name: CONTEXT
+          value: $(params.CONTEXT)
+        - name: INSECURE
+          value: $(params.INSECURE)
+        - name: SOURCE_PATH
+          value: $(workspaces.source.path)
+      script: |
+        #!/busybox/sh
+        set -eu
+
+        case "$INSECURE" in
+          true) set -- --insecure --skip-tls-verify ;;
+          false) set -- ;;
+          *)
+            echo "INSECURE must be true or false" >&2
+            exit 1
+            ;;
+        esac
+
+        /kaniko/executor "$@" \
+          --dockerfile="$DOCKERFILE" \
+          --context="$SOURCE_PATH/$CONTEXT" \
+          --destination="$IMAGE" \
+          --digest-file="$(results.IMAGE_DIGEST.path)"
+
+        printf '%s' "$IMAGE" > "$(results.IMAGE_URL.path)"
+      securityContext:
+        runAsUser: 0

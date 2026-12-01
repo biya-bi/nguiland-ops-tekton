@@ -36,10 +36,13 @@ spec:
         The directory from which to launch the Maven build
     - name: registry-host
       type: string
-      default: artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082
+      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
+    - name: registry-insecure
+      type: string
+      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
     - name: registry-repo
       type: string
-      default: docker-local
+      default: nguiland
     - name: registry-subpath
       type: string
       default: ""
@@ -266,17 +269,19 @@ spec:
         - normalize-registry-repo
         - normalize-registry-subpath
       taskRef:
-        resolver: git
+        resolver: cluster
         params:
-          - name: url
-            value: https://github.com/tektoncd/catalog.git
-          - name: revision
-            value: main
-          - name: pathInRepo
-            value: task/kaniko/0.6/kaniko.yaml
+          - name: kind
+            value: task
+          - name: name
+            value: kaniko-build
+          - name: namespace
+            value: tekton-catalog
       params:
         - name: CONTEXT
           value: $(params.maven-context-dir)
+        - name: INSECURE
+          value: $(params.registry-insecure)
         - name: IMAGE
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.get-maven-artifact-details.results.version)
       workspaces:

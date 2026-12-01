@@ -113,3 +113,7 @@ spec:
         value: $(tt.params.charts-dir)
       - name: group-id
         value: $(tt.params.namespace)
+      - name: registry-host
+        value: ${INTERNAL_IMAGE_REGISTRY_HOST}
+      - name: registry-repo
+        value: $(tt.params.namespace)

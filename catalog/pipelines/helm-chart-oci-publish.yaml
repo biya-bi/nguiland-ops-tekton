@@ -23,17 +23,15 @@ spec:
     - name: charts-dir
       default: addons
     - name: registry-host
-      default: artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082
+      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
     - name: registry-repo
-      default: docker-local
+      default: nguiland
     - name: registry-subpath
-      default: ""
+      default: charts/nguiland
       description: Optional path below the registry repository for publishing charts.
-    - name: artifactory-readiness-timeout
-      default: 10m
-    - name: skip-tls
+    - name: registry-insecure
       type: string
-      default: ${SKIP_TLS}
+      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
     - name: excluded-charts
       type: string
       default: ""
@@ -165,28 +163,9 @@ spec:
           workspace: helm-source
         - name: ssh-directory
           workspace: ssh-directory
-    - name: wait-for-deployment-ready
-      runAfter:
-        - fetch-helm-source
-      taskRef:
-        resolver: cluster
-        params:
-          - name: kind
-            value: task
-          - name: name
-            value: wait-for-deployment-ready
-          - name: namespace
-            value: tekton-catalog
-      params:
-        - name: namespace
-          value: ${ENVIRONMENT}
-        - name: selector
-          value: app.kubernetes.io/instance=artifactory-jcr
-        - name: timeout
-          value: $(params.artifactory-readiness-timeout)
     - name: publish-helm-charts
       runAfter:
-        - wait-for-deployment-ready
+        - fetch-helm-source
         - normalize-registry-host
         - normalize-registry-repo
         - normalize-registry-subpath
@@ -206,8 +185,8 @@ spec:
           value: oci://$(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)
         - name: repo-path
           value: $(tasks.normalize-registry-subpath.results.path)
-        - name: skip-tls
-          value: $(params.skip-tls)
+        - name: registry-insecure
+          value: $(params.registry-insecure)
         - name: excluded-charts
           value: $(params.excluded-charts)
       workspaces:

@@ -53,20 +53,18 @@ rules:
       - patch
       - delete
 ---
-# wait-for-deployment-ready can inspect the shared Artifactory Deployment in
-# the namespace named by ENVIRONMENT. Bind this read-only role with a
-# RoleBinding in each such environment namespace; do not use a
-# ClusterRoleBinding for tenant ServiceAccounts.
+# The cleanup CronJob runs in each namespace with a RoleBinding to this
+# ClusterRole. Its ServiceAccount can list and delete PipelineRuns only in
+# the namespace where the RoleBinding is created.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: tekton-pipeline-runner-deployment-reader
+  name: tekton-pipelinerun-cleaner
 rules:
   - apiGroups:
-      - apps
+      - tekton.dev
     resources:
-      - deployments
+      - pipelineruns
     verbs:
-      - get
       - list
-      - watch
+      - delete

@@ -32,20 +32,20 @@ spec:
       default: ""
     - name: registry-host
       type: string
-      default: artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082
+      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
     - name: registry-repo
       type: string
-      default: docker-local
+      default: nguiland
     - name: registry-subpath
       type: string
       default: ""
       description: >-
         The relative path under registry-repo where the chart is published.
         Defaults to flux-gitrepo-name when empty.
-    - name: skip-tls
+    - name: registry-insecure
       type: string
-      default: ${SKIP_TLS}
-      description: Whether to skip TLS verification and use plain HTTP for the registry.
+      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      description: Whether to allow insecure registry connections.
   workspaces:
     - name: source
     - name: flux-manifests
@@ -211,8 +211,8 @@ spec:
           value: oci://$(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)
         - name: repo-path
           value: $(tasks.normalize-registry-subpath.results.path)
-        - name: skip-tls
-          value: $(params.skip-tls)
+        - name: registry-insecure
+          value: $(params.registry-insecure)
       workspaces:
         - name: source
           workspace: source

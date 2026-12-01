@@ -18,11 +18,11 @@ spec:
     - name: charts-dir
       default: charts
     - name: registry
-      default: oci://artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082/docker-local
+      default: oci://${INTERNAL_IMAGE_REGISTRY_HOST}/nguiland
     - name: repo-path
-      default: ""
+      default: charts/nguiland
       description: Optional path below the registry repository for publishing charts.
-    - name: skip-tls
+    - name: registry-insecure
       type: string
       default: "false"
       description: "Whether to skip TLS verification and use plain HTTP for the OCI registry."
@@ -68,6 +68,8 @@ spec:
           value: $(params.registry)
         - name: REPO_PATH
           value: $(params.repo-path)
+        - name: REGISTRY_INSECURE
+          value: $(params.registry-insecure)
       workingDir: $(workspaces.source.path)
       script: |
         set -euo pipefail
@@ -79,7 +81,7 @@ spec:
         fi
 
         push_opts=""
-        if [ "$(params.skip-tls)" = "true" ]; then
+        if [ "$REGISTRY_INSECURE" = "true" ]; then
           push_opts="--plain-http"
         fi
 

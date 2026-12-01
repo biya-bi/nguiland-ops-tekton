@@ -19,5 +19,3 @@ spec:
       value: $(body.metadata.chartsDir)
     - name: excluded-charts
       value: $(body.metadata.excludedCharts)
-    - name: registry
-      value: $(body.metadata.registry)

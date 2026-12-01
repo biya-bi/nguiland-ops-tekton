@@ -29,14 +29,17 @@ spec:
       type: string
       default: "false"
       description: If true, builds all valid subdirectories.
-    - name: skip-tls
+    - name: registry-insecure
       type: string
       default: "false"
-      description: "Whether to skip TLS verification and use plain HTTP for the registry."
+      description: Whether to allow insecure registry connections.
   steps:
     - name: build-and-push
       image: gcr.io/kaniko-project/executor:debug
       workingDir: $(workspaces.source.path)
+      env:
+        - name: REGISTRY_INSECURE
+          value: $(params.registry-insecure)
       script: |
         #!/busybox/sh
         set -eu
@@ -78,7 +81,7 @@ spec:
             BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
 
             extra_args=""
-            if [ "$(params.skip-tls)" = "true" ]; then
+            if [ "$REGISTRY_INSECURE" = "true" ]; then
               extra_args="--insecure --skip-tls-verify"
             fi
 

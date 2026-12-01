@@ -43,18 +43,18 @@ spec:
       description: The subdirectory from which to launch the Docker build
     - name: registry-host
       type: string
-      default: artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082
+      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
     - name: registry-repo
       type: string
-      default: docker-local
+      default: nguiland
     - name: registry-subpath
       type: string
       default: org.nguiland.infra
       description: The path under registry-repo in which images will be published.
-    - name: skip-tls
+    - name: registry-insecure
       type: string
-      default: "false"
-      description: "Whether to skip TLS verification and use plain HTTP for the registry."
+      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      description: Whether to allow insecure registry connections.
   workspaces:
     - name: source
     - name: flux-manifests
@@ -251,8 +251,8 @@ spec:
           value: $(params.always-build)
         - name: changed-dirs
           value: $(tasks.detect-changed-docker-contexts.results.contexts)
-        - name: skip-tls
-          value: $(params.skip-tls)
+        - name: registry-insecure
+          value: $(params.registry-insecure)
       workspaces:
         - name: source
           workspace: source

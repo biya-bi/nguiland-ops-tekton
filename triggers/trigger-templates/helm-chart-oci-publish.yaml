@@ -14,10 +14,16 @@ spec:
       default: ""
     - name: charts-dir
       default: charts
-    - name: registry
-      default: oci://artifactory-jcr.${ENVIRONMENT}.svc.cluster.local:8082/docker-local
+    - name: registry-host
+      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
+    - name: registry-repo
+      default: nguiland
+    - name: registry-subpath
+      default: charts/nguiland
+    - name: registry-insecure
+      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
     - name: excluded-charts
-      default: "artifactory-jcr chart-repository"
+      default: "chart-repository"
   resourcetemplates:
     - apiVersion: tekton.dev/v1
       kind: PipelineRun
@@ -79,7 +85,13 @@ spec:
             value: $(tt.params.repo-revision)
           - name: charts-dir
             value: $(tt.params.charts-dir)
-          - name: registry
-            value: $(tt.params.registry)
+          - name: registry-host
+            value: $(tt.params.registry-host)
+          - name: registry-repo
+            value: $(tt.params.registry-repo)
+          - name: registry-subpath
+            value: $(tt.params.registry-subpath)
+          - name: registry-insecure
+            value: $(tt.params.registry-insecure)
           - name: excluded-charts
             value: $(tt.params.excluded-charts)

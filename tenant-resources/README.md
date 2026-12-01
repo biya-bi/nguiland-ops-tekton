@@ -2,9 +2,11 @@
 
 These manifests define resources Capsule copies from
 `tekton-tenant-resources` into each tenant namespace where the corresponding
-PipelineRuns will run. Configure Capsule to replicate the ServiceAccount,
+PipelineRuns will run. Configure Capsule to replicate the ServiceAccounts,
 RoleBindings, and cache-cleanup CronJob to eligible tenant namespaces. The
-referenced ClusterRoles are cluster-scoped and remain defined under
+PipelineRun cleanup CronJob uses the dedicated `tekton-pipelinerun-cleaner`
+ServiceAccount, which can list and delete PipelineRuns only in its namespace.
+The referenced ClusterRoles are cluster-scoped and remain defined under
 `triggers/rbac`.
 
 The Maven and Node cache PVCs are declared as `rawItems` by the
@@ -33,10 +35,3 @@ the target namespace under the names their TriggerTemplates reference:
 
 The credential provisioning configuration must produce these names, or the
 TriggerTemplates must be updated to match the names it produces.
-
-The `tekton-pipeline-runner-deployment-reader` ClusterRole is used through a
-RoleBinding by the `helm-chart-oci-publish` Pipeline to check a deployment in
-the namespace named by `ENVIRONMENT`. If that differs from the PipelineRun
-namespace, create the RoleBinding in the environment namespace and make the
-tenant's `tekton-pipeline-runner` ServiceAccount its subject. This is separate
-from the tenant-local RoleBinding above.
