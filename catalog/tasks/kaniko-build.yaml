@@ -37,7 +37,7 @@ spec:
       description: URL of the image just built.
   steps:
     - name: build-and-push
-      image: gcr.io/kaniko-project/executor:v1.5.1@sha256:c6166717f7fe0b7da44908c986137ecfeab21f31ec3992f6e128fff8a94be8a5
+      image: gcr.io/kaniko-project/executor:v1.5.1-debug@sha256:e00dfdd4a44097867c8ef671e5a7f3e31d94bd09406dbdfba8a13a63fc6b8060
       workingDir: $(workspaces.source.path)
       env:
         - name: IMAGE
@@ -63,7 +63,7 @@ spec:
             ;;
         esac
 
-        /kaniko/executor "$@" \
+        /kaniko/executor --force "$@" \
           --dockerfile="$DOCKERFILE" \
           --context="$SOURCE_PATH/$CONTEXT" \
           --destination="$IMAGE" \
