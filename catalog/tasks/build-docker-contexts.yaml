@@ -11,7 +11,6 @@ spec:
       description: A directory containing the cloned Git repository.
     - name: docker-config
       description: Includes the config.json for registry authentication.
-      mountPath: /kaniko/.docker
   params:
     - name: registry
       type: string
@@ -34,10 +33,32 @@ spec:
       default: "false"
       description: Whether to allow insecure registry connections.
   steps:
+    - name: prepare-docker-config
+      image: docker.io/library/bash:5.1.4@sha256:c523c636b722339f41b6a431b44588ab2f762c5de5ec3bd7964420ff982fb1d9
+      script: |
+        set -euo pipefail
+
+        mkdir -p /tekton/home/.docker
+        cp -RL "$(workspaces.docker-config.path)/." /tekton/home/.docker/
+
+        if [ -f /tekton/home/.docker/.dockerconfigjson ] && [ ! -f /tekton/home/.docker/config.json ]; then
+          mv /tekton/home/.docker/.dockerconfigjson /tekton/home/.docker/config.json
+        fi
+
+        if [ ! -f /tekton/home/.docker/config.json ]; then
+          echo "Docker registry config not found at /tekton/home/.docker/config.json" >&2
+          exit 1
+        fi
+
+        chmod 700 /tekton/home/.docker
     - name: build-and-push
       image: gcr.io/kaniko-project/executor:debug
       workingDir: $(workspaces.source.path)
       env:
+        - name: HOME
+          value: /tekton/home
+        - name: DOCKER_CONFIG
+          value: /tekton/home/.docker
         - name: REGISTRY_INSECURE
           value: $(params.registry-insecure)
       script: |
