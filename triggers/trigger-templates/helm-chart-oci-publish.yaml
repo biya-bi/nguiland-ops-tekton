@@ -21,7 +21,7 @@ spec:
     - name: registry-subpath
       default: charts/nguiland
     - name: registry-insecure
-      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      default: "true"
     - name: excluded-charts
       default: ""
   resourcetemplates:
