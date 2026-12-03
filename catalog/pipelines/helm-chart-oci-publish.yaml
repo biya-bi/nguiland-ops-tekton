@@ -32,6 +32,9 @@ spec:
     - name: registry-insecure
       type: string
       default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+    - name: registry-ca-bundle
+      type: string
+      default: ""
     - name: excluded-charts
       type: string
       default: ""
@@ -187,6 +190,8 @@ spec:
           value: $(tasks.normalize-registry-subpath.results.path)
         - name: registry-insecure
           value: $(params.registry-insecure)
+        - name: registry-ca-bundle
+          value: $(params.registry-ca-bundle)
         - name: excluded-charts
           value: $(params.excluded-charts)
       workspaces:

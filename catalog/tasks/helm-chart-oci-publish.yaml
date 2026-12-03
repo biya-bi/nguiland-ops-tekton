@@ -25,7 +25,11 @@ spec:
     - name: registry-insecure
       type: string
       default: "false"
-      description: "Whether to skip TLS verification and use plain HTTP for the OCI registry."
+      description: "Whether to use plain HTTP for the OCI registry."
+    - name: registry-ca-bundle
+      type: string
+      default: ""
+      description: Base64-encoded additional CA certificate for HTTPS registry endpoints.
     - name: excluded-charts
       type: string
       default: ""
@@ -70,9 +74,33 @@ spec:
           value: $(params.repo-path)
         - name: REGISTRY_INSECURE
           value: $(params.registry-insecure)
+        - name: REGISTRY_CA_BUNDLE
+          value: $(params.registry-ca-bundle)
       workingDir: $(workspaces.source.path)
       script: |
         set -euo pipefail
+
+        if [ -n "$REGISTRY_CA_BUNDLE" ]; then
+          system_ca_bundle=/etc/ssl/certs/ca-certificates.crt
+          if [ ! -r "$system_ca_bundle" ]; then
+            echo "System CA bundle does not exist: $system_ca_bundle" >&2
+            exit 1
+          fi
+
+          registry_ca=/tmp/registry-ca.crt
+          if ! printf '%s' "$REGISTRY_CA_BUNDLE" | base64 -d > "$registry_ca"; then
+            echo "Failed to decode registry CA bundle" >&2
+            exit 1
+          fi
+          if [ ! -s "$registry_ca" ]; then
+            echo "Registry CA bundle is empty" >&2
+            exit 1
+          fi
+
+          trust_bundle=/tmp/ca-certificates.crt
+          cat "$system_ca_bundle" "$registry_ca" > "$trust_bundle"
+          export SSL_CERT_FILE="$trust_bundle"
+        fi
 
         registry="$(printf '%s' "$HELM_REGISTRY" | sed 's:/*$::')"
         repo_path="$(printf '%s' "$REPO_PATH" | sed 's:^/*::; s:/*$::')"

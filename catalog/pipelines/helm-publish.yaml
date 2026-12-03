@@ -46,6 +46,10 @@ spec:
       type: string
       default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
       description: Whether to allow insecure registry connections.
+    - name: registry-ca-bundle
+      type: string
+      default: ""
+      description: Base64-encoded additional CA certificate for HTTPS registry endpoints.
   workspaces:
     - name: source
     - name: flux-manifests
@@ -213,6 +217,8 @@ spec:
           value: $(tasks.normalize-registry-subpath.results.path)
         - name: registry-insecure
           value: $(params.registry-insecure)
+        - name: registry-ca-bundle
+          value: $(params.registry-ca-bundle)
       workspaces:
         - name: source
           workspace: source
