@@ -44,7 +44,7 @@ spec:
         mkdir -p /tekton/home/.docker
 
         if [ -d "$(workspaces.docker-config.path)" ]; then
-          cp -RL "$(workspaces.docker-config.path)/." /tekton/home/.docker/ || true
+          cp -RL "$(workspaces.docker-config.path)/." /tekton/home/.docker/
         fi
 
         # K8s secrets of type dockerconfigjson provide a .dockerconfigjson file.
