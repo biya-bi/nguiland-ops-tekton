@@ -32,7 +32,7 @@ spec:
       default: ""
     - name: registry-host
       type: string
-      default: ${EXTERNAL_IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}
     - name: registry-repo
       type: string
       default: nguiland
@@ -44,7 +44,7 @@ spec:
         Defaults to flux-gitrepo-name when empty.
     - name: registry-insecure
       type: string
-      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      default: "${IMAGE_REGISTRY_INSECURE}"
       description: Whether to allow insecure registry connections.
     - name: registry-ca-bundle
       type: string

@@ -23,7 +23,7 @@ spec:
     - name: charts-dir
       default: addons
     - name: registry-host
-      default: ${EXTERNAL_IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}
     - name: registry-repo
       default: nguiland
     - name: registry-subpath
@@ -31,7 +31,7 @@ spec:
       description: Optional path below the registry repository for publishing charts.
     - name: registry-insecure
       type: string
-      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      default: "${IMAGE_REGISTRY_INSECURE}"
     - name: registry-ca-bundle
       type: string
       default: ""

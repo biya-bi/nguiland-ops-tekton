@@ -43,7 +43,7 @@ spec:
       description: The subdirectory from which to launch the Docker build
     - name: registry-host
       type: string
-      default: ${EXTERNAL_IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}
     - name: registry-repo
       type: string
       default: nguiland
@@ -53,7 +53,7 @@ spec:
       description: The path under registry-repo in which images will be published.
     - name: registry-insecure
       type: string
-      default: "${INTERNAL_IMAGE_REGISTRY_INSECURE}"
+      default: "${IMAGE_REGISTRY_INSECURE}"
       description: Whether to allow insecure registry connections.
   workspaces:
     - name: source
