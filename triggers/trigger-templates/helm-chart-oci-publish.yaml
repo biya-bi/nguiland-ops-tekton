@@ -15,7 +15,7 @@ spec:
     - name: charts-dir
       default: charts
     - name: registry-host
-      default: ${INTERNAL_IMAGE_REGISTRY_HOST}
+      default: ${EXTERNAL_IMAGE_REGISTRY_HOST}
     - name: registry-repo
       default: nguiland
     - name: registry-subpath

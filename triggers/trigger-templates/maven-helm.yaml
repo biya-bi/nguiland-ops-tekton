@@ -111,6 +111,6 @@ spec:
       - name: environment
         value: $(tt.params.environment)
       - name: registry-host
-        value: ${INTERNAL_IMAGE_REGISTRY_HOST}
+        value: ${EXTERNAL_IMAGE_REGISTRY_HOST}
       - name: registry-repo
         value: $(tt.params.namespace)
