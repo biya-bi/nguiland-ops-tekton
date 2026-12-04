@@ -25,7 +25,7 @@ spec:
     - name: registry-host
       default: ${IMAGE_REGISTRY_HOST}
     - name: registry-repo
-      default: nguiland
+      default: ""
     - name: registry-subpath
       default: charts/nguiland
       description: Optional path below the registry repository for publishing charts.

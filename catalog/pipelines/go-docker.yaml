@@ -38,7 +38,7 @@ spec:
       default: "${IMAGE_REGISTRY_INSECURE}"
     - name: registry-repo
       type: string
-      default: nguiland
+      default: ""
     - name: registry-subpath
       type: string
       default: ""

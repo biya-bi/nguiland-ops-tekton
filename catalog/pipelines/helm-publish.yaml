@@ -35,7 +35,7 @@ spec:
       default: ${IMAGE_REGISTRY_HOST}
     - name: registry-repo
       type: string
-      default: nguiland
+      default: ""
     - name: registry-subpath
       type: string
       default: ""
