@@ -72,7 +72,7 @@ spec:
                 storage: 10Mi
       - name: docker-config
         secret:
-          secretName: docker-config
+          secretName: forgejo-docker-config
       - name: helm-source
         volumeClaimTemplate:
           metadata:

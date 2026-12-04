@@ -62,7 +62,7 @@ spec:
                     storage: 10Mi
           - name: docker-config
             secret:
-              secretName: docker-config
+              secretName: forgejo-docker-config
           - name: ssh-directory
             secret:
               secretName: ssh-credentials
