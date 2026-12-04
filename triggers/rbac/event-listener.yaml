@@ -67,3 +67,34 @@ rules:
     verbs:
       - create
       - patch
+---
+# Grants the EventListener ServiceAccount the official namespace-scoped
+# permissions required by the Tekton Triggers runtime.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tekton-triggers-eventlistener
+  namespace: tekton-triggers
+subjects:
+  - kind: ServiceAccount
+    name: tekton-event-listener
+    namespace: tekton-triggers
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tekton-triggers-eventlistener-roles
+---
+# Grants the EventListener ServiceAccount the official cluster-scoped
+# permissions required by the Tekton Triggers runtime.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tekton-triggers-eventlistener
+subjects:
+  - kind: ServiceAccount
+    name: tekton-event-listener
+    namespace: tekton-triggers
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tekton-triggers-eventlistener-clusterroles
